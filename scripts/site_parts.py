@@ -12,6 +12,17 @@ from pathlib import Path
 
 import seo
 
+# ---- STAGING (this repo is the isolated staging copy) ------------------------
+# Deployment is an independent Cloudflare Pages project at staging.bahansen.us.
+# Isolation markers live here: a visible banner on every page, forced noindex on
+# every page, and no production analytics beacon.
+STAGING_BANNER = (
+    '  <div id="staging-banner" style="background:#b45309;color:#fff;'
+    'font:600 13px/1.6 system-ui,sans-serif;text-align:center;'
+    'padding:6px 12px;letter-spacing:.04em;">'
+    'STAGING &mdash; not production &middot; staging.bahansen.us</div>\n'
+)
+
 # ---------------------------------------------------------------- masthead ---
 def masthead(depth: int = 0) -> str:
     root = "../" * depth
@@ -74,11 +85,8 @@ def head(title: str, description: str, depth: int = 0, extra_css: str = "",
         css += f"  <style>\n{extra_css}\n  </style>\n"
 
     seo_tags = []
-    if noindex:
-        seo_tags.append('  <meta name="robots" content="noindex, follow">')
-    else:
-        seo_tags.append('  <meta name="robots" content="index, follow, '
-                        'max-image-preview:large, max-snippet:-1">')
+    # STAGING: every page is noindex, whatever the caller asked for.
+    seo_tags.append('  <meta name="robots" content="noindex, nofollow">')
     if canonical:
         url = seo.canonical(canonical)
         seo_tags += [
@@ -118,8 +126,7 @@ def head(title: str, description: str, depth: int = 0, extra_css: str = "",
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html_mod.escape(title, quote=False)}</title>
   <meta name="description" content="{description}">
-{seo_block}{css}  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "8d5e9a88082a4e16ad85726f40747986"}}'></script>
-</head>
+{seo_block}{css}</head>
 <body>
-{mh}
+{STAGING_BANNER}{mh}
 '''

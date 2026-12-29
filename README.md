@@ -1,4 +1,14 @@
-# bahansen.us — Website
+# bahansen.us — Website (STAGING)
+
+> **STAGING REPO — NOT PRODUCTION.** This is the isolated staging copy of the site,
+> deployed by its own Cloudflare Pages project **`bahansen-web-staging`** and served
+> at **https://staging.bahansen.us**. Every page carries a STAGING banner and
+> `noindex, nofollow` (meta + `_headers` `X-Robots-Tag`), `robots.txt` is
+> `Disallow: /`, and there is no IndexNow submission or production analytics beacon.
+>
+> Production lives in the separate repo `bahansenus/web` → `https://bahansen.us`.
+> Nothing here flows to production automatically: a vetted change is cherry-picked
+> onto a `promote/<topic>` branch in `bahansenus/web` and merged via PR.
 
 The public website for [bahansen.us](https://bahansen.us) — Brett Hansen's personal site featuring the **Daily Security Intelligence Briefing** archive, home lab documentation, and research.
 

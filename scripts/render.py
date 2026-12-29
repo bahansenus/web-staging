@@ -41,7 +41,7 @@ import podcasts_pages
 
 REPO = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
-SITE_BASE = "https://bahansen.us"  # public origin; never the github.io project URL
+SITE_BASE = "https://staging.bahansen.us"  # STAGING origin — never production
 OUT = REPO / "_site"
 
 # ---- templates ---------------------------------------------------------------
@@ -692,7 +692,8 @@ def build_privacy() -> None:
 # Hosts that are the site itself: their links stay in the same tab. Anything
 # else (news sources, feeds, YouTube deep links, the shows' own sites) opens in
 # a new tab so a reader never loses the brief they were reading.
-INTERNAL_HOSTS = {"bahansen.us", "bahansenus.github.io", "bahansen-us.pages.dev"}
+INTERNAL_HOSTS = {"staging.bahansen.us", "bahansen-web-staging.pages.dev",
+                  "bahansen.us", "bahansenus.github.io", "bahansen-us.pages.dev"}
 
 _A_TAG = re.compile(r"<a\b([^>]*)>", re.I)
 _HREF_ATTR = re.compile(r'href\s*=\s*"([^"]*)"', re.I)
